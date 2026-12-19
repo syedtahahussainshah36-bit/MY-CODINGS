@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product-Carts</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f5d2;
+        }
+        .product {
+            display: flex;
+            justify-content:space-between;
+            align-items: center;
+            height: 50vh;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .cart {
+            background-color: #64430b;
+            width: 100%;
+            height: 450px;
+            text-align: center;
+            border: 2px solid #5c5404;
+            border-radius: 10px;
+            padding: 20px;
+            width: calc(25% - 20px);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .cart img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .cart h2 {
+            font-size: 20px;
+            margin: 5px 0 0 0;
+            color :#fff5f5;
+        }
+    
+        .cart p {
+            font-size: 14px;
+            color: #fff6f6;
+            margin:0;
+        }
+        .cart button {
+            background-color: #c08f0b;
+            color: #fff;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .cart button:hover {
+            background-color: #b2a534;
+        }
+
+          .cart2{
+            background-color: #0ea08a;
+            width: 100%;
+            height: 450px;
+            text-align: center;
+            border: 2px solid #097877;
+            border-radius: 10px;
+            padding: 20px;
+            width: calc(25% - 20px);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .cart2 img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .cart2 h2 {
+            font-size: 20px;
+            margin: 5px 0 0 0;
+            color :#fff5f5;
+        }
+    
+        .cart2 p {
+            font-size: 14px;
+            color: #fff6f6;
+            margin:0;
+        }
+        .cart2 button {
+            background-color: #14ffe7;
+            color: #fff;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .cart2 button:hover {
+            background-color: #02e1ff;
+        }
+
+        .cart3{
+            background-color: #030179;
+            width: 100%;
+            height: 450px;
+            text-align: center;
+            border: 2px solid #001a8c;
+            border-radius: 10px;
+            padding: 20px;
+            width: calc(25% - 20px);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .cart3 img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .cart3 h2 {
+            font-size: 20px;
+            margin: 5px 0 0 0;
+            color :#fff5f5;
+        }
+    
+        .cart3 p {
+            font-size: 14px;
+            color: #fff6f6;
+            margin:0;
+        }
+        .cart3 button {
+            background-color: #0528f0;
+            color: #f4f4f4;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .cart3 button:hover {
+            background-color: #4542fc;
+        }
+
+         .cart4{
+            background-color: #eeff00;
+            width: 100%;
+            height: 450px;
+            text-align: center;
+            border: 2px solid #ddff00;
+            border-radius: 10px;
+            padding: 20px;
+            width: calc(25% - 20px);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .cart4 img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .cart4 h2 {
+            font-size: 20px;
+            margin: 5px 0 0 0;
+            color :#0f0d0d;
+        }
+    
+        .cart4 p {
+            font-size: 14px;
+            color: #090707;
+            margin:0;
+        }
+        .cart4 button {
+            background-color: #fae100;
+            color: #1a1a0b;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .cart4 button:hover {
+            background-color: #dbf671;
+        }
+    </style>
+</head>
+<body>
+    <div class="product">
+        <div class="cart">
+            <img src="img/images (302).jpeg"alt="hoodie"> 
+            <h2>Premium Winter Hoodie</h2>
+            <p>Soft fleece, warm and 
+                comfortable for daily winter wear.</p>
+            <p>Price: 1,799.00</p>
+            <button>Add to Cart</button>
+        </div>
+
+<div class="cart2">
+            <img src="img/hammer-claw-841591.webp" alt="Leather Wallet"> 
+            <h2>Slim Leather wallet</h2>
+            <p>Compact Wallet with
+                 multiple card slot and cash pocket.</p>
+            <p>Price: 2,499.00</p>
+            <button>Add to Cart</button>
+</div>
+
+            <div class="cart3">
+            <img src="img/BTC2213-1.._1370x.webp"alt="leather belt"> 
+            <h2>Classic Leather Belt</h2>
+            <p>Strong genuine leather belt
+                 with stylish metal buckle.</p>
+            <p>Price: 1,299.00</p>
+            <button>Add to Cart</button>
+            </div>
+
+            <div class="cart4">
+            <img src="img/images (55).jpeg"alt="Riggs body spray"> 
+            <h2>Riggs Only Body Spray — 
+                250ml Deodorant for Men</h2>
+            <p>Fresh masculine fragrance that lasts all day.</p>
+            <p>Price: 3,500.00</p>
+            <button>Add to Cart</button>
+        </div>
+    </div>
+</body>
+</html>
