@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>carts</title>
+    <style>
+        body {
+    background-color: cornsilk;
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+
+.product {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    align-items: stretch;
+}
+
+.cart {
+    background-color: lightgoldenrodyellow;
+    padding: 15px;
+    text-align: center;
+    border: 2px solid;
+    border-radius: 10px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.cart img {
+    width: 100%;
+    max-width: 180px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.cart h2 {
+    font-size: 17px;
+    margin:12px 0px 8px 0;
+}
+
+.cart p {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.cart button {
+    background-color: darkgray;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    margin-top: auto;
+    border-radius: 5px;
+}
+
+
+@media (max-width: 800px) {
+    .product {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+  .cart {
+    padding: 8px;
+    border-width: 1px;
+  }
+  .cart img {
+    height: 110;
+  }
+  .cart h2 {
+    font-size: 13px;
+  }
+  .cart p {
+    font-size: 11px;
+  }
+  .cart button {
+    padding: 7px 10px;
+    font-size: 12px;
+    width: 100%;
+  }
+    </style>
+</head>
+<body>
+    <div class="product">
+<div class="cart">
+    <img src="img/Gemini_Generated_Image_5i20ij5i20ij5i20_1200x.webp" alt="shoes">
+    <h2>Sports Shoes For Men SR-02/SQ-0011</h2>
+    <p>Flexible and durable, these Smart Sports
+     Shoes for Men are a must-have for all the fitness enthusiasts.</p>
+     <p>Rs. 3,800</p>
+     <button>Add To Cart</button>
+</div>
+<div class="cart">
+    <img src="img/Alimens-Gentle-Mens-Solid-Long-Sleeve-Dress-Shirts-Stretch-Cotton-Business-Shirt_158ebe58-6bff-47ad-89b8-6295ea5a3185.782ac56302d49114dc485ea2d568cf6d.avif" alt="shirt">
+    <h2>Sogami Mens Solid Long Sleeve Dress 
+        Shirts Stretch Cotton Business Shirt</h2>
+    <p>This mens solid long sleeve stretch cotton dress shirt is fashionable and classic.</p>
+     <p>Rs.9957</p>
+     <button>Add To Cart</button>
+</div>
+<div class="cart">
+    <img src="img/1035422-14623158.avif" alt="pant">
+    <h2>Olive Textured Full Length Casual Men Track Pant</h2>
+    <p>These olive-green ribbed cargo pants feature a relaxed straight-leg fit and a unique vertical textured fabric for a modern streetwear look.</p>
+     <p>Rs.2,990</p>
+     <button>Add To Cart</button>
+    </div>
+    <div class="cart">
+    <img src="img/5ec83a6cdf26cd2d838a675312275aba.jpg" alt="cap">
+    <h2>Basic Black Cap</h2>
+    <p>Our unisex caps  have never failed to impress the crowd.
+         We have satisfied customers country-wide who are in love with the quality, design 
+         and various colors of the cap.</p>
+     <p>Rs.1,699</p>
+     <button>Add To Cart</button>
+    </div>
+    </div>
+</body>
+</html>
