@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APTECH Johar Mor - Learn & Grow</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+  body{background:#f2f2f2;min-height:100vh;color:#111}
+  #loginPage{height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#FFD500,#111)}
+  .login-box{background:#111;padding:40px 35px;border-radius:20px;width:380px;text-align:center;border:2px solid #FFD500}
+  .login-box .logo{width:70px;height:70px;background:#FFD500;color:#111;font-size:32px;font-weight:900;display:flex;align-items:center;justify-content:center;border-radius:18px;margin:0 auto 15px}
+  .login-box h1{font-size:30px;letter-spacing:2px;color:white}
+  .login-box p{color:#bbb;font-size:13px;margin:8px 0 22px}
+  .login-box input{width:100%;padding:14px;margin:8px 0;border:1px solid #333;outline:none;border-radius:12px;background:#222;color:white}
+  .login-box input:focus{border-color:#FFD500}
+  .login-box button{width:100%;padding:14px;background:#FFD500;color:#111;font-weight:bold;border:none;border-radius:12px;margin-top:12px;cursor:pointer;font-size:16px}
+  .login-box small{display:block;margin-top:15px;color:#888;font-size:12px;background:#222;padding:8px;border-radius:8px}
+  #mainPage{display:none;max-width:1200px;margin:auto;padding:20px}
+  nav{background:#111;padding:12px 22px;border-radius:15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:15px;z-index:10;border-bottom:4px solid #FFD500}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand-logo{width:48px;height:48px;background:#FFD500;color:#111;font-weight:900;font-size:24px;display:flex;align-items:center;justify-content:center;border-radius:12px}
+  .brand-text b{font-size:26px;letter-spacing:2px;color:white;display:block}
+  .brand-text small{font-size:10px;letter-spacing:3px;color:#FFD500;font-weight:700}
+  nav .links a{margin:0 12px;text-decoration:none;color:#ddd;font-weight:600;font-size:14px}
+  nav button{background:#FFD500;color:#111;border:none;padding:9px 18px;border-radius:20px;cursor:pointer;font-weight:bold}
+  .hero{background:#111;border-radius:20px;padding:45px 35px;margin:25px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;border-top:6px solid #FFD500}
+  .hero h1{font-size:42px;line-height:1.1;color:white}
+  .hero h1 span{color:#FFD500}
+  .hero p{color:#bbb;margin:12px 0 20px;max-width:500px}
+  .hero button{padding:12px 25px;border:none;border-radius:20px;font-weight:bold;cursor:pointer;margin-right:10px}
+  .btn-yellow{background:#FFD500;color:#111}
+  .btn-white{background:white;color:#111}
+  .hero-badge{display:inline-block;background:#FFD500;color:#111;font-weight:800;font-size:12px;padding:6px 12px;border-radius:20px;margin-bottom:12px}
+  .stats{display:flex;gap:15px;margin-top:15px;flex-wrap:wrap}
+  .stat{background:#FFD500;padding:12px 18px;border-radius:15px;text-align:center}
+  .stat b{font-size:22px;color:#111}
+  .stat small{display:block;color:#333;font-weight:600}
+  h2.section{margin:35px 0 18px;font-size:26px}
+  h2.section span{color:#111;background:#FFD500;padding:2px 10px;border-radius:8px}
+  .courses{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+  .card{background:#111;border-radius:20px;padding:22px;border-top:4px solid #FFD500}
+  .card .icon{font-size:32px;width:55px;height:55px;background:#FFD500;border-radius:15px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+  .card h3{font-size:18px;margin-bottom:6px;color:white}
+  .card p{font-size:13px;color:#bbb;line-height:1.5}
+  .card .meta{display:flex;justify-content:space-between;margin-top:15px;font-size:12px;font-weight:bold;color:white}
+  .card .meta span:last-child{color:#FFD500}
+  .card button{width:100%;margin-top:12px;padding:10px;border:none;border-radius:10px;background:#FFD500;color:#111;cursor:pointer;font-weight:bold}
+  .apply-wrap{background:#111;border-radius:20px;padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:25px;border-top:6px solid #FFD500}
+  .apply-wrap h3{color:white;font-size:22px}
+  .apply-wrap p{color:#bbb;font-size:14px;line-height:1.6}
+  .apply-wrap ul{list-style:none;margin-top:15px;font-size:14px}
+  .apply-wrap ul li{color:#ddd;margin:8px 0}
+  .apply-wrap input,.apply-wrap select{width:100%;padding:13px;margin:7px 0;border:1px solid #333;border-radius:12px;background:#222;color:white}
+  .apply-wrap select option{color:#111}
+  .apply-wrap button{grid-column:span 2;padding:14px;background:#FFD500;color:#111;border:none;border-radius:12px;font-weight:bold;font-size:16px;cursor:pointer}
+  footer{background:#111;color:white;border-radius:20px;padding:35px;margin-top:35px;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:25px;border-top:6px solid #FFD500}
+  footer p,footer li{color:#ccc;font-size:14px;line-height:1.7;list-style:none}
+  footer b{color:white}
+  footer h3 span{color:#FFD500}
+  .footer-logo{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .footer-logo div{width:42px;height:42px;background:#FFD500;color:#111;font-weight:900;font-size:20px;display:flex;align-items:center;justify-content:center;border-radius:10px}
+  .footer-logo b{font-size:22px;letter-spacing:2px}
+  .whatsapp-btn{display:inline-block;margin-top:15px;background:#25D366;color:white;text-decoration:none;padding:10px 18px;border-radius:20px;font-weight:bold;font-size:13px}
+  @media(max-width:700px){.apply-wrap{grid-template-columns:1fr}.apply-wrap button{grid-column:span 1}footer{grid-template-columns:1fr}.hero h1{font-size:32px}nav .links{display:none}}
+</style>
+</head>
+<body>
+
+<!-- 1. LOGIN PAGE -->
+<div id="loginPage">
+  <div class="login-box">
+    <div class="logo">A</div>
+    <h1>APTECH</h1>
+    <p>Computer Education - Student Login Portal</p>
+    <input type="text" id="username" placeholder="👤 Username">
+    <input type="password" id="password" placeholder="🔒 Password">
+    <button onclick="login()">LOGIN →</button>
+    <small>Demo Login | Username: <b>admin</b> Password: <b>1234</b></small>
+  </div>
+</div>
+
+<!-- 2. WEBSITE - YE LOGIN KE BAAD AAYEGA -->
+<div id="mainPage">
+  <nav>
+    <div class="brand"><div class="brand-logo">A</div><div class="brand-text"><b>APTECH</b><small>COMPUTER EDUCATION</small></div></div>
+    <div class="links"><a href="#courses">Courses</a><a href="#students">Students</a><a href="#apply">Apply Now</a><a href="#contact">Contact</a></div>
+    <button onclick="logout()">Logout</button>
+  </nav>
+
+  <div class="hero">
+    <div>
+      <span class="hero-badge">● ADMISSION OPEN 2026 - JOHAR MOR</span>
+      <h1>Learn IT Skills.<br><span>Build Your Future.</span></h1>
+      <p>APTECH Johar Mor, Karachi ka sab se trusted computer institute. Practical learning, expert teachers aur job-ready courses.</p>
+      <button class="btn-yellow" onclick="document.getElementById('apply').scrollIntoView({behavior:'smooth'})">Apply Now →</button>
+      <button class="btn-white" onclick="document.getElementById('courses').scrollIntoView({behavior:'smooth'})">View Courses</button>
+      <div class="stats">
+        <div class="stat"><b>20</b><small>Total Courses</small></div>
+        <div class="stat"><b>50+</b><small>Active Students</small></div>
+        <div class="stat"><b>25+</b><small>Years Experience</small></div>
+      </div>
+    </div>
+    <div style="font-size:90px">💻</div>
+  </div>
+
+  <h2 class="section" id="courses">Our <span>Courses</span> - Total 20</h2>
+  <div class="courses" id="courseList"></div>
+
+  <h2 class="section" id="students">Our <span>Students</span> - 50+ Happy Students</h2>
+  <div class="courses">
+    <div class="card"><div class="icon">🎓</div><h3>Batch 2026 - Morning</h3><p>20 Students - Web Development & Graphic Designing seekh rahe hain.</p><div class="meta"><span>Timing: 9am - 12pm</span><span>20 Students</span></div></div>
+    <div class="card"><div class="icon">👨‍💻</div><h3>Batch 2026 - Evening</h3><p>18 Students - Digital Marketing & MS Office me expert ban rahe hain.</p><div class="meta"><span>Timing: 4pm - 7pm</span><span>18 Students</span></div></div>
+    <div class="card"><div class="icon">🌙</div><h3>Batch 2026 - Night</h3><p>12 Students - Programming & AI basics ki classes le rahe hain.</p><div class="meta"><span>Timing: 7pm - 9pm</span><span>12 Students</span></div></div>
+  </div>
+
+  <h2 class="section" id="apply">Student <span>Apply Form</span></h2>
+  <div class="apply-wrap">
+    <div>
+      <h3>Admission Open 2026!</h3>
+      <p style="margin-top:10px">Aaj hi admission lo aur free demo class hasil karo. Form bharo, hamari team tumhe call karegi.</p>
+      <ul><li>✅ 100% Practical Classes</li><li>✅ Certificate - APTECH International</li><li>✅ Job & Internship Support</li><li>✅ Morning / Evening Batches</li></ul>
+    </div>
+    <form onsubmit="submitForm(event)">
+      <input type="text" id="sName" placeholder="Full Name *" required>
+      <input type="text" id="sPhone" placeholder="Phone / WhatsApp Number *" required>
+      <select id="sCourse" required>
+        <option value="">-- Course Select Karo --</option>
+        <option>Web Development</option><option>Graphic Designing</option><option>Digital Marketing</option><option>MS Office Professional</option><option>Programming (Python)</option><option>AI & Machine Learning Basics</option><option>Video Editing</option><option>English + Computer Basics</option><option>ACCP - APTECH Certified Computer Professional</option><option>Web Designing (UI/UX)</option><option>Mobile App Development (Flutter)</option><option>Data Science & Analytics</option><option>Cyber Security Basics</option><option>Motion Graphics & Animation</option><option>3D Animation & VFX</option><option>E-Commerce & Shopify</option><option>SEO & Social Media Marketing</option><option>Freelancing & Fiverr Mastery</option><option>Computerized Accounting (QuickBooks)</option><option>Networking & Hardware (CCNA)</option>
+      </select>
+      <select id="sTime"><option>Morning Batch (9am-12pm)</option><option>Evening Batch (4pm-7pm)</option><option>Night Batch (7pm-9pm)</option></select>
+      <button type="submit">Submit Application →</button>
+      <p id="msg" style="text-align:center;color:#FFD500;font-weight:bold;margin-top:10px"></p>
+    </form>
+  </div>
+
+  <footer id="contact">
+    <div><div class="footer-logo"><div>A</div><b>APTECH</b></div><p>Karachi ka trusted IT institute. Aaj hi visit karo aur free demo class lo.</p><a class="whatsapp-btn" href="https://wa.me/923001234567" target="_blank">💬 WhatsApp Us</a></div>
+    <div><h3>Contact Us</h3><ul><li><b>📍 Address:</b> Main Johar Mor, Gulistan-e-Johar, Block 13, Karachi</li><li><b>📞 Phone:</b> 021-34556789</li><li><b>📱 WhatsApp:</b> 0300-1234567</li><li><b>✉️ Email:</b> joharmor@aptech.edu.pk</li></ul></div>
+    <div><h3>Timings</h3><ul><li>Mon - Sat: 9:00 AM - 9:00 PM</li><li>Sunday: Closed</li><li>Admission Office: 9 AM - 7 PM</li></ul></div>
+  </footer>
+  <p style="text-align:center;color:#999;font-size:12px;margin:15px">© 2026 APTECH Johar Mor, Karachi. All Rights Reserved.</p>
+</div>
+
+<script>
+  const courses = [
+    {icon:"🌐", name:"Web Development", desc:"HTML, CSS, JavaScript, React & WordPress seekh kar apni website banao.", dur:"6 Months", fee:"Rs. 15,000 / sem"},
+    {icon:"🎨", name:"Graphic Designing", desc:"Photoshop, Illustrator & Canva se professional posters aur logos banao.", dur:"4 Months", fee:"Rs. 12,000 / sem"},
+    {icon:"📱", name:"Digital Marketing", desc:"Facebook Ads, SEO, Instagram Growth aur Freelancing ki complete training.", dur:"3 Months", fee:"Rs. 18,000"},
+    {icon:"💻", name:"MS Office Professional", desc:"Word, Excel, PowerPoint aur Office ka complete professional course.", dur:"2 Months", fee:"Rs. 8,000"},
+    {icon:"🐍", name:"Programming (Python)", desc:"Python programming zero se advanced tak, projects ke saath.", dur:"5 Months", fee:"Rs. 20,000"},
+    {icon:"🤖", name:"AI & Machine Learning Basics", desc:"AI tools, ChatGPT, Machine Learning ki basic aur practical understanding.", dur:"4 Months", fee:"Rs. 25,000"},
+    {icon:"🎬", name:"Video Editing", desc:"Premiere Pro, CapCut & After Effects se YouTube & Reels editing seekho.", dur:"3 Months", fee:"Rs. 14,000"},
+    {icon:"📚", name:"English + Computer Basics", desc:"Basic computer + English speaking, beginners ke liye best course.", dur:"3 Months", fee:"Rs. 10,000"},
+    {icon:"🏆", name:"ACCP - APTECH Certified Computer Professional", desc:"APTECH ka flagship 2 saal ka complete professional diploma.", dur:"24 Months", fee:"Rs. 25,000 / sem"},
+    {icon:"✨", name:"Web Designing (UI/UX)", desc:"Figma, Adobe XD se modern website design aur UI/UX seekho.", dur:"3 Months", fee:"Rs. 16,000"},
+    {icon:"📲", name:"Mobile App Development (Flutter)", desc:"Flutter & Dart se Android + iOS apps banao.", dur:"6 Months", fee:"Rs. 22,000"},
+    {icon:"📊", name:"Data Science & Analytics", desc:"Excel, Python, Power BI se data analysis aur dashboards banao.", dur:"5 Months", fee:"Rs. 28,000"},
+    {icon:"🔐", name:"Cyber Security Basics", desc:"Ethical Hacking, Network Security ki basic training.", dur:"4 Months", fee:"Rs. 24,000"},
+    {icon:"🎞️", name:"Motion Graphics & Animation", desc:"After Effects se logo animation, intro aur motion posters banao.", dur:"3 Months", fee:"Rs. 18,000"},
+    {icon:"🎭", name:"3D Animation & VFX", desc:"Blender & Maya se 3D characters, animation aur VFX seekho.", dur:"6 Months", fee:"Rs. 26,000"},
+    {icon:"🛒", name:"E-Commerce & Shopify", desc:"Shopify, Daraz aur Amazon store banao aur online selling seekho.", dur:"3 Months", fee:"Rs. 17,000"},
+    {icon:"🔍", name:"SEO & Social Media Marketing", desc:"Google ranking, SEO, YouTube aur Instagram growth ki full training.", dur:"3 Months", fee:"Rs. 15,000"},
+    {icon:"💰", name:"Freelancing & Fiverr Mastery", desc:"Fiverr, Upwork pe profile banao, order lena aur paisa kamana seekho.", dur:"2 Months", fee:"Rs. 12,000"},
+    {icon:"🧾", name:"Computerized Accounting (QuickBooks)", desc:"QuickBooks, Peachtree aur Excel se professional accounting seekho.", dur:"3 Months", fee:"Rs. 14,000"},
+    {icon:"🌐", name:"Networking & Hardware (CCNA)", desc:"Computer hardware, networking aur CCNA ki complete practical training.", dur:"4 Months", fee:"Rs. 20,000"},
+  ];
+  const list = document.getElementById('courseList');
+  courses.forEach(c=>{
+    list.innerHTML += `<div class="card"><div class="icon">${c.icon}</div><h3>${c.name}</h3><p>${c.desc}</p><div class="meta"><span>⏱ ${c.dur}</span><span>${c.fee}</span></div><button onclick="document.getElementById('apply').scrollIntoView({behavior:'smooth'});document.getElementById('sCourse').value='${c.name}'">Apply Now</button></div>`;
+  });
+  function login(){
+    let u = document.getElementById('username').value.trim();
+    let p = document.getElementById('password').value.trim();
+    if(u==="" || p===""){ alert("Username aur Password dono likho bhai!"); return; }
+    if(u==="admin" && p==="1234"){
+      document.getElementById('loginPage').style.display='none';
+      document.getElementById('mainPage').style.display='block';
+      window.scrollTo(0,0);
+    } else { alert("Incorrect username or password"); }
+  }
+  function logout(){
+    document.getElementById('mainPage').style.display='none';
+    document.getElementById('loginPage').style.display='flex';
+    document.getElementById('username').value=""; document.getElementById('password').value="";
+  }
+  function submitForm(e){
+    e.preventDefault();
+    let name = document.getElementById('sName').value;
+    let course = document.getElementById('sCourse').value;
+    let batch = document.getElementById('sTime').value;
+    document.getElementById('msg').innerHTML = "Thank You, " + name + "! 🎉<br>Your application for <b>" + course + "</b> has been submitted successfully.<br>Our admission team will contact you soon.<br>Selected Batch: " + batch;
+    e.target.reset();
+  }
+</script>
+</body>
+</html>
